@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Hiii babeee</title>
+  <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background: url('https://media0.giphy.com/media/v1.Y2lkPTZjMDliOTUyN3F3OXc1dWU1YmVoOHlnZnB0bm5rYjVqOHdobXdoemxydzNqcXo4YiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/djLNrYxkt6a9EA5YVi/giphy.gif') no-repeat center center fixed;
+      background-size: cover;
+      font-family: 'Patrick Hand', cursive;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      position: relative;
+    }
+
+    .hearts {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+   .heart {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  background: url('https://media0.giphy.com/media/v1.Y2lkPTZjMDliOTUyc3NsNG02MGJ6OThpZjBqZDhsY2xsMzJidzlmYzNzbXl6NmZuZTBvbCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/GJACwlJbtiWrYeWoqM/giphy.gif') no-repeat center;
+  background-size: contain;
+  animation: blinkHeart 2s infinite ease-in-out;
+  opacity: 0;
+}
+
+/* Blinking/Fading Hearts */
+@keyframes blinkHeart {
+  0%, 100% { opacity: 0; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.1); }
+}
+    .content {
+      z-index: 1;
+      text-align: center;
+      padding: 30px;
+      max-width: 600px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 30px;
+      border: 2px dashed #ff99cc;
+      box-shadow: 0 0 20px #ffcce7;
+    }
+
+    h1 {
+      font-size: 2.5em;
+      color: #ff66a3;
+      margin-bottom: 10px;
+    }
+
+    .typewriter p {
+      font-size: 1.3em;
+      color: #fffafc;
+      overflow: hidden;
+      border-right: .15em solid #ffccdd;
+      white-space: nowrap;
+      margin: 0 auto;
+      letter-spacing: .10em;
+      animation: typing 3s steps(40, end), blink-caret .75s step-end infinite;
+      text-shadow: 0 0 10px #ff99cc, 0 0 20px #ffc0cb;
+    }
+
+    @keyframes typing {
+      from { width: 0 }
+      to { width: 100% }
+    }
+
+    @keyframes blink-caret {
+      from, to { border-color: transparent }
+      50% { border-color: #ffccdd; }
+    }
+
+    .reveal-btn {
+      background: linear-gradient(to right, #ffb6d5, #ffe6f2);
+      color: #4d004d;
+      border: none;
+      padding: 14px 30px;
+      font-size: 1.1em;
+      border-radius: 50px;
+      cursor: pointer;
+      margin-top: 25px;
+      box-shadow: 0 5px 15px rgba(255, 182, 193, 0.4);
+      transition: all 0.3s ease;
+    }
+
+    .reveal-btn:hover {
+      background: #ffccdd;
+      transform: scale(1.05);
+    }
+
+    /* Surprise Text Style - Floating & Glowing */
+    .surprise {
+      display: none;
+      margin-top: 20px;
+      font-size: 1.4em;
+      color: #fff0f5;
+      font-family: 'Patrick Hand', cursive;
+      text-shadow: 0 0 8px #ffb6c1, 0 0 12px #ffcce6;
+      line-height: 1.5em;
+      text-align: center;
+      animation: floaty 3s ease-in-out infinite;
+    }
+
+    /* Video Text Style - Romantic Floating */
+    .video-text {
+  margin-top: 10px;
+  font-size: 1.2em;
+  color: #5e2948;
+  font-family: 'Patrick Hand', cursive;
+  text-shadow: 0 0 10px #ff99cc;
+  white-space: nowrap;
+  overflow: hidden;
+  border-right: 2px solid #ff99cc;
+  width: 0;
+  animation:
+    typing 4s steps(40, end) forwards,
+    blink 0.75s step-end infinite;
+}
+
+/* Typing animation like surprise */
+@keyframes typing {
+  from { width: 0 }
+  to { width: 100% }
+}
+
+@keyframes blink {
+  50% { border-color: transparent }
+}
+    .restart {
+      display: none;
+      margin-top: 30px;
+      font-size: 1.1em;
+      color: #ff66b2;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    .locket {
+      position: absolute;
+      bottom: 20px;
+      right: 20px;
+      z-index: 2;
+      cursor: pointer;
+      animation: floatGlow 3s ease-in-out infinite;
+    }
+
+    .locket img {
+      width: 60px;
+      transition: transform 0.3s ease;
+      box-shadow: 0 0 12px #ff99cc, 0 0 20px #ffcce6, 0 0 25px #ffccff;
+      border-radius: 50%;
+    }
+
+    .locket:hover img {
+      transform: scale(1.1);
+    }
+
+    @keyframes floatGlow {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+      100% { transform: translateY(0); }
+    }
+
+    .letter-modal {
+      display: none;
+      position: fixed;
+      bottom: 90px;
+      right: 30px;
+      width: 300px;
+      background: #fff0f5;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 0 15px #ff99cc;
+      font-size: 1em;
+      line-height: 1.4em;
+      z-index: 3;
+    }
+
+    .letter-modal button {
+      margin-top: 10px;
+      background: #ffb6c1;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .emoji-trigger {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      font-size: 2em;
+      cursor: pointer;
+      z-index: 3;
+      text-shadow: 0 0 10px #ff66cc, 0 0 20px #ff66cc;
+      animation: glowPulse 1.5s ease-in-out infinite alternate;
+    }
+
+    @keyframes glowPulse {
+      from {
+        text-shadow: 0 0 5px #ff66cc, 0 0 10px #ff66cc;
+      }
+      to {
+        text-shadow: 0 0 15px #ff66cc, 0 0 30px #ff66cc;
+      }
+    }
+
+    .video-modal {
+      display: none;
+      position: fixed;
+      top: 70px;
+      left: 20px;
+      background: rgba(255, 240, 250, 0.95);
+      padding: 15px;
+      border-radius: 15px;
+      box-shadow: 0 0 15px #ff99cc;
+      z-index: 5;
+      text-align: center;
+    }
+
+    .video-modal video {
+      border-radius: 10px;
+      box-shadow: 0 0 10px #ffcce6;
+    }
+
+    .video-modal button {
+      margin-top: 10px;
+      background: #ffb6c1;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.9em;
+    }
+
+    .twinkle-star {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: radial-gradient(circle, #fff 0%, #ffccff 60%, transparent 100%);
+      border-radius: 50%;
+      box-shadow: 0 0 20px #fff;
+      animation: twinkle 2s infinite ease-in-out alternate;
+      z-index: 2;
+    }
+
+    .twinkle-star.star1 {
+      top: 10%;
+      left: 15%;
+      animation-delay: 0s;
+    }
+
+    .twinkle-star.star2 {
+      top: 20%;
+      right: 20%;
+      animation-delay: 1s;
+    }
+
+    @keyframes twinkle {
+      0% {
+        transform: scale(1);
+        opacity: 0.3;
+      }
+      100% {
+        transform: scale(1.4);
+        opacity: 1;
+      }
+    }
+
+    .music-btn {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      font-size: 1.8em;
+      z-index: 3;
+      cursor: pointer;
+      background: rgba(255, 230, 250, 0.7);
+      border-radius: 50%;
+      padding: 10px;
+      box-shadow: 0 0 12px #ff99cc;
+      animation: pulseMusic 1.5s infinite;
+    }
+
+    @keyframes pulseMusic {
+      0% { transform: scale(1); box-shadow: 0 0 5px #ff99cc; }
+      50% { transform: scale(1.2); box-shadow: 0 0 15px #ff99cc; }
+      100% { transform: scale(1); box-shadow: 0 0 5px #ff99cc; }
+    }
+  </style>
+</head>
+<body>
+<!-- Twinkling Stars -->
+<div class="twinkle-star star1"></div>
+<div class="twinkle-star star2"></div>
+
+<!-- Floating Hearts Background -->
+<div class="hearts">
+  <div class="heart" style="top: 25%; left: 9%; animation-delay: 3.2s;"></div>
+  <div class="heart" style="top: 10%; left: 90%; animation-delay: 0.0s;"></div>
+  <div class="heart" style="top: 75%; left: 15%; animation-delay: 2.5s;"></div>
+  <div class="heart" style="top: 50%; left: 95%; animation-delay: 1.2s;"></div>
+  <div class="heart" style="top: 80%; left: 82%; animation-delay: 2.2s;"></div>
+
+</div>
+
+<!-- Video Trigger & Music Button -->
+<span class="emoji-trigger" onclick="toggleVideo()">🫂</span>
+<div class="music-btn" onclick="toggleMusic()">🎵</div>
+
+<!-- Main Content Card -->
+<div class="content">
+  <h1>hiii babe🫂</h1>
+  <div class="typewriter">
+    <p>I hope today is filled with as much joy as you bring into my life 💫</p>
+  </div>
+
+  <!-- Surprise Messages -->
+  <div id="surprise-container">
+    <div class="surprise" id="surprise1">
+      I’m just hoping next year, I’ll be there holding the cake — 
+      not from miles away, but right beside you 🫶💗
+    </div>
+    <div class="surprise" id="surprise2">come closer,huggiee 🫂</div>
+    <div class="surprise" id="surprise3">Happy Birthday, Muuu 🎂🌙💖</div>
+    <div class="surprise" id="surprise4">
+      <img src="https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExcWZoZWFkNThhYnByNDdjMjM0dnA0OTJjNTF5dnh1b2hieGtuNTlncSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/Lx8z9ra4yYgtEDb7gq/giphy.gif" alt="Cute Cake">
+    </div>
+    <div class="surprise" id="surprise5">
+      <img src="https://media.tenor.com/PZz1uPnrCJkAAAAi/heart-beating.gif" alt="Heart Pumping">
+    </div>
+  </div>
+
+  <button class="reveal-btn" onclick="revealNext()">Tap to Reveal 💝</button>
+  <div class="restart" onclick="restart()">🔁 Play Again</div>
+</div>
+
+<!-- Locket Trigger for Letter -->
+<div class="locket" onclick="toggleLetter()">
+  <img src="https://cdn-icons-png.flaticon.com/512/616/616490.png" alt="Locket">
+</div>
+
+<!-- Letter Modal -->
+<div class="letter-modal" id="letter">
+  <strong>hi sunshine 🌞</strong>
+  <p>First thing..I’m really, really glad you texted me that day. Illati… idhu edhum irudhurukathula. I can't even imagine… evlo miss pannirupe . Bayama irukku ipo yosicha epd irudhurupe... Thank you… truly, for texting me.
+
+Okay… ipo start panlama?
+
+Ufffff… enna solrathu… first, I love you.
+
+I hate that this isn’t handwritten… I really wish it was. But still, serious-aa, THANK YOU. Even now, I can’t believe all this is really happening in my life.
+
+I can’t wait to see you. The way you smile… the way you look at me… picture-perfect memory maari iruku. 🫠
+Holding your hand, that feeling... everything about it was just perfect. I’ve never felt this loved. I just hope I can make you feel the same way too… not as a duty — but because I truly want to.
+
+I want to be there for you — iruka mudila nu romba terrible feel aguthu 😩🥺
+
+serious aa maaa,ipo vara , I’ve never felt something this beautiful. Typing this, I’m literally smiling eee🥰.
+
+indha bond irukeeee ... ahhhh... It’s like a warm hug 🫂 — comforting, safe, irreplaceable.
+
+soluvagala love finds you when you least expect it… apdtha laaa paru 😌...
+
+Ippo varaikkum na mattum dha  delusion la suthitu irudhey nenachey ...but now? This feels like destiny. Invisible red thread, string theory…
+
+"That thread never snapped. It just waited — stretched across the years — bringing your heart back to mine when the time was right."
+
+Serious-aa solren… you’re my sunshine. ☀️
+soft, warm light that melts away all the cold parts inside me.
+
+I should’ve been there for you… naan illama poitaen — sorrryyy muu 😢.
+
+I wish I could be with you right now… and just give you a tight hug.
+
+Ckaram vandhurey gudu gudu 🫠😩
+
+vantu ,
+
+🌅 sunrise pakalam
+🕯️ candle light dinner in a quiet cozy room
+🤗friends pakalam cozy aa😚 mrng kissie
+😚 mrng kissie
+🕛 midni8 tea
+🌟 naraiya lights pakalam
+🍨 icecream date
+
+— or even if none of that happens… just those 8-8 cuddles podhum.
+
+I love you, muu 🫂💗
+</p>
+  <button onclick="downloadLetter()">📩 Download</button>
+</div>
+
+<!-- Video Modal with floating text -->
+<div class="video-modal" id="hugVideo">
+  <video width="280" controls autoplay>
+    <source src="vd.mp4" type="video/mp4">
+    Your browser does not support the video tag.
+  </video>
+  <div class="video-text">
+    💞 No matter how far—I'll always run to you 🦋<br> 
+    Jus <span id="hugCountdown"></span> days left … 
+    and I swear I’ll run like this toward you — full speed, straight into your arms🫂<br>
+  </div>
+  <button onclick="toggleVideo()">❌ Close</button>
+</div>
+
+<!-- Background Music -->
+<audio id="bgMusic" loop>
+  <source src="aud.mp3" type="audio/mpeg">
+</audio>
+<script>
+  let current = 1;
+  function revealNext() {
+    const next = document.getElementById("surprise" + current);
+    if (next) {
+      next.style.display = "block";
+      current++;
+    }
+    if (current > 5) {
+      document.querySelector(".reveal-btn").style.display = "none";
+      document.querySelector(".restart").style.display = "block";
+    }
+  }
+
+  function restart() {
+    for (let i = 1; i <= 5; i++) {
+      document.getElementById("surprise" + i).style.display = "none";
+    }
+    current = 1;
+    document.querySelector(".reveal-btn").style.display = "inline-block";
+    document.querySelector(".restart").style.display = "none";
+  }
+
+  function toggleLetter() {
+    const letter = document.getElementById("letter");
+    letter.style.display = (letter.style.display === "block") ? "none" : "block";
+  }
+
+  function downloadLetter() {
+    const text = `hi sunshine 🌞
+
+First thing..I’m really, really glad you texted me that day. Illati… idhu edhum irudhurukathula. I can't even imagine… evlo miss pannirupe . Bayama irukku ipo yosicha epd irudhurupe... Thank you… truly, for texting me.
+
+Okay… ipo start panlama?
+
+Ufffff… enna solrathu… first, I love you.
+
+I hate that this isn’t handwritten… I really wish it was. But still, serious-aa, THANK YOU. Even now, I can’t believe all this is really happening in my life.
+
+I can’t wait to see you. The way you smile… the way you look at me… picture-perfect memory maari iruku. 🫠
+Holding your hand, that feeling... everything about it was just perfect. I’ve never felt this loved. I just hope I can make you feel the same way too… not as a duty — but because I truly want to.
+
+I want to be there for you — iruka mudila nu romba terrible feel aguthu 😩🥺
+
+serious aa maaa,ipo vara , I’ve never felt something this beautiful. Typing this, I’m literally smiling eee🥰.
+
+indha bond irukeeee ... ahhhh... It’s like a warm hug 🫂 — comforting, safe, irreplaceable.
+
+soluvagala love finds you when you least expect it… apdtha laaa paru 😌...
+
+Ippo varaikkum na mattum dha  delusion la suthitu irudhey nenachey ...but now? This feels like destiny. Invisible red thread, string theory…
+
+"That thread never snapped. It just waited — stretched across the years — bringing your heart back to mine when the time was right."
+
+Serious-aa solren… you’re my sunshine. ☀️
+soft, warm light that melts away all the cold parts inside me.
+
+I should’ve been there for you… naan illama poitaen — sorrryyy muu 😢.
+
+I wish I could be with you right now… and just give you a tight hug.
+
+Ckaram vandhurey gudu gudu 🫠😩
+
+vantu ,
+
+🌅 sunrise pakalam
+🕯️ candle light dinner in a quiet cozy room
+🤗friends pakalam cozy aa😚 mrng kissie
+😚 mrng kissie
+🕛 midni8 tea
+🌟 naraiya lights pakalam
+🍨 icecream date
+
+— or even if none of that happens… just those 8-8 cuddles podhum.
+
+I love you, muu 🫂💗`;
+    const blob = new Blob([text], { type: "text/plain" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "sunshine.txt";
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function toggleVideo() {
+    const videoModal = document.getElementById("hugVideo");
+    const video = videoModal.querySelector("video");
+    const bgMusic = document.getElementById("bgMusic");
+
+    if (videoModal.style.display === "block") {
+      videoModal.style.display = "none";
+      video.pause();
+      bgMusic.play(); // Resume music
+    } else {
+      videoModal.style.display = "block";
+      video.play();
+      bgMusic.pause(); // Pause music
+      const visitDate = new Date("2025-08-24");
+      const today = new Date();
+      const daysLeft = Math.ceil((visitDate - today) / (1000 * 60 * 60 * 24));
+      document.getElementById("hugCountdown").innerText = daysLeft;
+    }
+  }
+
+  function toggleMusic() {
+    const music = document.getElementById("bgMusic");
+    if (music.paused) {
+      music.play();
+    } else {
+      music.pause();
+    }
+  }
+
+  const target = new Date("2025-08-24");
+  const now = new Date();
+  const diff = Math.ceil((target - now) / (1000 * 60 * 60 * 24));
+  document.getElementById("days").innerText = diff;
+</script>
+
+</body>
+</html>
+
